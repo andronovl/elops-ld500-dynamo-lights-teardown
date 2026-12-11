@@ -84,11 +84,13 @@ At electrical frequency `f = (v_kmh / 3.6 / C) × 16`, the hub behaves as a spee
 - **KiCad Schematic Source:** [`schematics/front_866896_stock.kicad_sch`](schematics/front_866896_stock.kicad_sch)
 - **`D1–D4` (`4 × B5819W`, marking `SL M1`, SOD-123):** Full-wave Schottky bridge rectifier (`~0.55–0.60 V` total drop).
 - **`R_f` (`1.00 kΩ`, marking `01B`, 0603) & `C_in` (SMD MLCC):** Wired in parallel across the `AC1–AC2` input (ahead of the bridge), acting as an RF/EMI filter and RLC damper without draining the standlight supercapacitor.
-- **`C_sc` (`0.47 F / 5.5 V` blue coin supercapacitor) + `D5` (Nexperia `BAS21`, marking `JSt 52`, SOT-23) + `R_dis` (`100 Ω`, `01A`) + `R_chg` (`10 Ω`, `01X`):** Passive standlight network permanently wired to `V_RECT+` (fast charge via `BAS21 + 10 Ω`; slow marker discharge via `100 Ω + 10 Ω`).
-- **`SW1` (DPDT Latching Pushbutton):** Both poles are wired in parallel (acting as a single SPST switch; the two upper throw pins are unused), connecting `V_RECT+` to `REAR_DC+` (Pin 3) and the white LED ballast when `ON`.
-- **`R1–R6` (`6 × 51R0`, `51.0 Ω`, 1206, all 6 in parallel):** **`8.50 Ω`** nominal (`8.3 Ω` measured in-circuit, `1.5 W` combined) main LED ballast resistor feeding **`D_LED1`**.
+- **`C_sc` (`0.47 F / 5.5 V` blue coin supercapacitor) + `D5` (Nexperia `BAS21`, marking `JSt 52`, SOT-23) + `R_dis` (`100 Ω`, `01A`) + `R_chg` (`10 Ω`, `01X`):** Common-positive passive standlight network with `C_sc+` tied permanently to `V_RECT+`; `C_sc−` charges rapidly to `V_RECT−` via `R_chg` (`10 Ω`) + `D5` (`BAS21`), and discharges at stops via `SW1` → `D_LED1` → `R_dis` (`100 Ω`, wired directly to `D_LED1`'s cathode, bypassing `R1–R6` while `D5` blocks reverse current).
+- **`SW1` (DPDT Latching Pushbutton):** Both poles are wired in parallel (acting as a single SPST switch; the two upper throw pins are unused), connecting `V_RECT+` to `REAR_DC+` (Pin 3) and **`D_LED1`**'s anode when `ON`.
+- **`R1–R6` (`6 × 51R0`, `51.0 Ω`, 1206, all 6 in parallel):** **`8.50 Ω`** nominal (`8.3 Ω` measured in-circuit, `1.5 W` combined) low-side ballast resistor between **`D_LED1`**'s cathode and `V_RECT−`.
 
-![Decathlon Elops 866896 traced schematic](assets/front-866896-schematic.png)
+<p align="center">
+  <img src="assets/front-866896-schematic.svg" alt="Decathlon Elops 866896 traced schematic" width="850">
+</p>
 
 ### 3.3 Functioning & Observed `OFF`-State Overvoltage Risk (Tested Unit)
 - **Normal `ON` operation:** When `SW1` is closed, the white LED + `8.5 Ω` ballast clamps the rectified dynamo bus to `~3.8–4.4 V` DC (`~100–250 mA`), keeping the `0.47 F` supercapacitor below `5.5 V` and feeding `~3.8 V` DC to the rear light on Pins `3–4`.
@@ -123,7 +125,9 @@ At electrical frequency `f = (v_kmh / 3.6 / C) × 16`, the hub behaves as a spee
   - **`D5` (`BAT54C`, marking `L43`, single diode used) + `R4 = 180 Ω`** (`181`): Riding-mode feed from `V_REG` to **`D_LED4`** (flat red standlight LED).
   - **`D6` (`BAT54C`, marking `L43`, single diode used) $\to$ `C_sc1` (`0.47 F / 5.5 V`) $\to$ `R5 = 390 Ω`** (`391`) $\to$ **`D_LED4`**: Charges `C_sc1` from `V_REG` while riding and blocks backfeed when stopped, supplying a second parallel current to `D_LED4` while riding (`180 Ω || 390 Ω`) and sustaining `D_LED4` alone via `390 Ω` during stops (4-minute standlight).
 
-![Decathlon Elops 866901 traced schematic](assets/rear-866901-schematic.png)
+<p align="center">
+  <img src="assets/rear-866901-schematic.svg" alt="Decathlon Elops 866901 traced schematic" width="850">
+</p>
 
 ### 4.3 Measured Electrical Characteristics & Functioning
 
