@@ -80,7 +80,7 @@ At electrical frequency `f = (v_kmh / 3.6 / C) × 16`, the hub behaves as a spee
 
 | Exterior Labels | Lens & Reflector Opened | PCB (Component & LED Sides) |
 | :---: | :---: | :---: |
-| ![Decathlon Elops 866896 exterior labels](assets/front-866896-back-labels.webp) | ![Decathlon Elops 866896 opened lens](assets/Front_866896_glass_opened.webp) | ![Decathlon Elops 866896 PCB component side](assets/front-866896-PCB-2.jpg) ![Decathlon Elops 866896 PCB LED side](assets/front-866896-PCB-1.jpg) |
+| ![Decathlon Elops 866896 exterior labels](assets/Front_866896_back_labels.webp) | ![Decathlon Elops 866896 opened lens](assets/Front_866896_glass_opened.webp) | ![Decathlon Elops 866896 PCB component side](assets/Front_866896_PCB_1.webp) ![Decathlon Elops 866896 PCB LED side](assets/Front_866896_PCB_2.webp) |
 
 ### 3.2 Traced BOM & Schematic
 - **KiCad Schematic Source:** [`schematics/front_866896_stock.kicad_sch`](schematics/front_866896_stock.kicad_sch)
